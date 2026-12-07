@@ -65,11 +65,21 @@
   display: block; position: sticky; top: calc(var(--bk-navbar) + var(--bk-space-5)); align-self: start;
   height: min(520px, calc(100svh - var(--bk-navbar) - var(--bk-space-7)));
 }
-.bk-motion .bk-steps-visual > * { position: absolute; inset: 0; height: auto; opacity: 0; transform: scale(0.97); }
+/* The visuals share one box. A visual that is not shown is hidden from the pointer, the keyboard and screen
+   readers too, not only made transparent: otherwise the last one covers the links and buttons of the one on show.
+   Visibility switches after the fade out, and at once on the way in. */
+.bk-motion .bk-steps-visual > * {
+  position: absolute; inset: 0; height: auto; opacity: 0; transform: scale(0.97);
+  visibility: hidden; pointer-events: none;
+  transition: opacity 400ms var(--bk-ease), transform 400ms var(--bk-ease), visibility 0s linear 400ms;
+}
 .bk-motion .bk-steps[data-step="0"] .bk-steps-visual > :nth-child(1),
 .bk-motion .bk-steps[data-step="1"] .bk-steps-visual > :nth-child(2),
 .bk-motion .bk-steps[data-step="2"] .bk-steps-visual > :nth-child(3),
-.bk-motion .bk-steps[data-step="3"] .bk-steps-visual > :nth-child(4) { opacity: 1; transform: none; }
+.bk-motion .bk-steps[data-step="3"] .bk-steps-visual > :nth-child(4) {
+  opacity: 1; transform: none; visibility: visible; pointer-events: auto;
+  transition: opacity 400ms var(--bk-ease), transform 400ms var(--bk-ease), visibility 0s;
+}
 .bk-motion .bk-steps > :not(.bk-steps-visual) { gap: 0; }
 .bk-motion .bk-step { min-height: 70svh; }
 .bk-motion .bk-step:not(.is-active) { opacity: 0.32; }

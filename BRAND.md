@@ -5,7 +5,7 @@ any two apps look like the same product. Values come from `tokens.css`;
 ready-made classes come from `components.css`; `reference.html` shows all of it
 on one page.
 
-Status: version 1.1.8, 2026-11-23 (version 1 confirmed the same day). Round corners, glass floating layers,
+Status: version 1.1.9, 2026-12-07 (version 1 confirmed 2026-11-23). Round corners, glass floating layers,
 cool neutrals and a deep blue accent.
 
 ## 1. Ground rules
@@ -297,6 +297,8 @@ Rules:
 - With reduced motion or no script the page is static and complete. Do not put
   content where only the animation reveals it. Pinned steps then show every
   visual: beside its step on wide screens, above the steps on narrow ones.
+- A pinned step's hidden visuals take no pointer or keyboard input and are not
+  read out: only the visual on show can be clicked, focused or heard.
 - The word fill keeps the sentence readable by screen readers: the full text
   once in a `.bk-sr-only` span, the animated words `aria-hidden`.
 - Movement follows the scroll or eases once with `--bk-ease`. No looping
