@@ -147,6 +147,11 @@ body {
 /* Hit areas: a standalone text link is at least 24px tall, a link button at
    least 32px wide, both without moving anything. */
 .bk-link::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, 24px); transform: translateY(-50%); }
+/* A link inside a sentence is text: it wraps with the sentence, and the
+   punctuation after it stays on its line. No box and no extended hit area
+   (a link inside a sentence is exempt from the 24px rule). */
+.bk-link--inline { display: inline; }
+.bk-link--inline::after { content: none; }
 .bk-btn--link { position: relative; }
 .bk-btn--link::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: max(100%, var(--bk-control-sm)); transform: translateX(-50%); }
 .bk-link:hover, .bk-btn--link:hover { text-decoration: underline; text-underline-offset: 3px; }

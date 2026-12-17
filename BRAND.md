@@ -5,7 +5,7 @@ any two apps look like the same product. Values come from `tokens.css`;
 ready-made classes come from `components.css`; `reference.html` shows all of it
 on one page.
 
-Status: version 1.1.9, 2026-12-07 (version 1 confirmed 2026-11-23). Round corners, glass floating layers,
+Status: version 1.1.10, 2026-12-17 (version 1 confirmed 2026-11-23). Round corners, glass floating layers,
 cool neutrals and a deep blue accent.
 
 ## 1. Ground rules
@@ -208,8 +208,12 @@ sideways on its own. Headers in caption size; numbers right-aligned and tabular.
 cell sides instead of 16, and cells wrap, so a row reads in two lines without
 scrolling sideways. Public pages keep the standard table.
 
-**Link** (`.bk-link`): an inline link in the accent, with an optional trailing
-16px icon such as `arrow-right`. `.bk-btn--link` is the same look for a
+**Link** (`.bk-link`): a standalone link in the accent, with an optional
+trailing 16px icon such as `arrow-right`. It is one box, so it never breaks
+across lines. A link inside a sentence adds `.bk-link--inline`: it wraps with
+the sentence like any other words, and a comma or bracket after it stays on
+its line. Use the inline form for every link that has words of the same
+sentence before or after it. `.bk-btn--link` is the same look for a
 `<button>`.
 
 **Inset** (`.bk-inset`): a sunk area at the inner radius, for a note or a
